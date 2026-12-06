@@ -4,7 +4,7 @@ A content moderation platform for online communities. A machine learning model s
 
 ![Review queue](docs/screenshots/queue.png)
 
-**Live demo:** https://moddesk.onrender.com (click "Use admin login" on the sign-in page) (free server: the first visit after a quiet spell takes about a minute to wake up)
+**Live demo:** https://moddesk.onrender.com. Click "Use admin login" on the sign-in page. It runs on a free server, so the first visit after a quiet spell takes about a minute to wake up.
 
 **Stack:** Python, FastAPI, SQLAlchemy, PostgreSQL / SQLite, scikit-learn, React, TypeScript, Vite, Recharts, Docker, GitHub Actions
 
