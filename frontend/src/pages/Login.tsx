@@ -1,4 +1,4 @@
-import { useState, type FormEvent } from "react";
+import { useEffect, useState, type FormEvent } from "react";
 import { api } from "../api";
 import { useSession } from "../session";
 
@@ -8,6 +8,13 @@ export default function LoginPage() {
   const [password, setPassword] = useState("");
   const [error, setError] = useState("");
   const [busy, setBusy] = useState(false);
+  const [demo, setDemo] = useState(false);
+
+  useEffect(() => {
+    fetch("/api/health").then((r) => r.json()).then((h) => setDemo(Boolean(h.demo))).catch(() => {});
+  }, []);
+
+  const fill = (u: string, p: string) => { setUsername(u); setPassword(p); };
 
   async function submit(e: FormEvent) {
     e.preventDefault();
@@ -26,6 +33,15 @@ export default function LoginPage() {
         <label className="field">Password<input type="password" autoComplete="current-password" value={password} onChange={(e) => setPassword(e.target.value)} required /></label>
         {error && <p className="error" role="alert">{error}</p>}
         <button className="btn btn-primary" disabled={busy} style={{ justifyContent: "center", padding: "10px" }}>{busy ? "Signing in" : "Sign in"}</button>
+        {demo && (
+          <div className="demo-box">
+            <p className="small"><strong>Live demo.</strong> Sample data resets when the server restarts, and new posts arrive every minute or so. The posts are real tweets from a research dataset, so they include offensive language.</p>
+            <div className="row">
+              <button type="button" className="btn" onClick={() => fill("admin", "admin-demo-pass")}>Use admin login</button>
+              <button type="button" className="btn" onClick={() => fill("maya", "moderator-demo-pass")}>Use moderator login</button>
+            </div>
+          </div>
+        )}
       </form>
     </div>
   );

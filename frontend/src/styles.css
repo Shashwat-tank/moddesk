@@ -153,6 +153,7 @@ table.data td.num, table.data th.num { text-align: right; font-variant-numeric: 
 .login form { width: 100%; max-width: 360px; background: var(--panel); border-radius: var(--radius-m); padding: 28px; display: flex; flex-direction: column; gap: 14px; }
 .login .brand { color: var(--ink); padding: 0 0 6px; }
 .login .brand-mark { background: var(--nav); }
+.demo-box { border-top: 1px solid var(--rule); padding-top: 14px; display: flex; flex-direction: column; gap: 10px; color: var(--ink-2); }
 
 @media (max-width: 900px) {
   .shell { grid-template-columns: 1fr; }

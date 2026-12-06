@@ -4,6 +4,8 @@ A content moderation platform for online communities. A machine learning model s
 
 ![Review queue](docs/screenshots/queue.png)
 
+**Live demo:** _link coming soon_ (free server: the first visit after a quiet spell takes about a minute to wake up)
+
 **Stack:** Python, FastAPI, SQLAlchemy, PostgreSQL / SQLite, scikit-learn, React, TypeScript, Vite, Recharts, Docker, GitHub Actions
 
 ## What it does
@@ -99,6 +101,8 @@ python -m scripts.simulate_moderators --n 20
 ```
 
 **With Docker** (PostgreSQL, API and frontend): run `./backend/scripts/download_data.sh`, then `docker compose up --build` and open http://localhost:8080.
+
+**Public demo deployment:** the root `Dockerfile` builds one container that trains the model, serves the React app from FastAPI, and runs in demo mode (`MODDESK_DEMO=1`): it seeds sample data on an empty database, posts a simulated item every 45 seconds, and shows the demo logins on the sign-in page. It uses about 175 MB of memory, peaking near 330 MB while retraining, so it fits a free 512 MB instance. On Render, choose New > Blueprint and select this repository; `render.yaml` does the rest.
 
 **Tests:** `cd backend && python -m pytest`. Set `MODDESK_TEST_DATABASE_URL` to run them against PostgreSQL.
 

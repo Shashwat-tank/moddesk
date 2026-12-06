@@ -6,30 +6,13 @@ Mixes in clean posts to approximate real traffic (default 80% clean).
 usage: python -m scripts.simulate_traffic --n 300 [--rate 5] [--api http://localhost:8000]
 """
 import argparse
-import html
 import random
-import re
 import time
 
 import httpx
 
+from app.demo import HANDLES, as_post
 from app.registry import base_splits
-
-_RT = re.compile(r'^\W*(RT\s+)?@\w+:\s*')
-
-
-def as_post(tweet: str) -> str:
-    """Make a dataset tweet read like a forum post: unescape HTML and drop
-    leading retweet markers. The words the model sees are unchanged."""
-    text = html.unescape(tweet)
-    for _ in range(3):
-        text = _RT.sub("", text)
-    return text.strip(' "\u201c\u201d') or html.unescape(tweet)
-
-
-HANDLES = ["river_k", "nova22", "j.bennett", "quietfox", "ash_m", "pixelpaul", "dee_codes",
-           "marcus.t", "lin_y", "sam_rivers", "kai.o", "zoe_writes", "omar_h", "tess", "bigdan"]
-
 
 def main() -> None:
     ap = argparse.ArgumentParser()

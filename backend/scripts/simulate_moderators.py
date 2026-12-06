@@ -11,7 +11,7 @@ import httpx
 
 from app.ml.dataset import clean_text
 from app.registry import base_splits
-from scripts.simulate_traffic import as_post
+from app.demo import as_post
 
 MODS = [("maya", "moderator-demo-pass"), ("leo", "moderator-demo-pass")]
 
