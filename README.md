@@ -54,7 +54,7 @@ The hate-speech class is the weak spot (F1 about 0.43). It is rare (6% of the da
 - **No training/test leakage.** Moderator labels are added to training data only if their text doesn't appear in the validation or test sets, and the demo traffic comes from a split that is never evaluated on.
 - **Promotion gate.** A retrained model must keep macro-F1 within 0.005 and harmful recall within 0.01 of the active model. Every outcome is recorded in the model registry and the audit log.
 - **Hot model swap.** Retraining runs in a background thread; promotion swaps the in-memory model behind a lock, so the API keeps serving during training.
-- **Tests:** 19 pytest tests cover data splitting, threshold selection, the promotion gate, auth and roles, the ingestion policy, two moderators claiming at once, expired claims, the decision and audit flow, appeals, metrics and retraining with rollback. CI runs them on both SQLite and PostgreSQL, and type-checks and builds the frontend.
+- **Tests:** 19 pytest tests cover data splitting, threshold selection, the promotion gate, auth and roles, the ingestion policy, two moderators claiming at once, expired claims, the decision and audit flow, appeals, metrics and retraining with rollback. CI runs them on Ubuntu 22.04 and 24.04 with Python 3.10 to 3.13, and against PostgreSQL 14 and 16 (the versions each Ubuntu LTS ships), and type-checks and builds the frontend.
 
 ## Architecture
 
